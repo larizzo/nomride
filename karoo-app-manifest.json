@@ -1,9 +1,9 @@
 {
   "label": "NomRide (test build)",
   "packageName": "com.nomride",
-  "latestApkUrl": "https://github.com/larizzo/nomride/releases/download/v1.3.5/nomride-1.3.5.apk",
-  "latestVersion": "1.3.5",
-  "latestVersionCode": 11,
+  "latestApkUrl": "https://github.com/larizzo/nomride/releases/download/v1.3.6/nomride-1.3.6.apk",
+  "latestVersion": "1.3.6",
+  "latestVersionCode": 12,
   "iconUrl": "https://raw.githubusercontent.com/larizzo/nomride/fork-release/assets/icon.png",
   "developer": "Yuri Kan",
   "description": "Real-time nutrition tracking for Hammerhead Karoo. Track carb balance, burn rate, hydration, and get eat/drink reminders during rides."
