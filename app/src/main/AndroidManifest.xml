@@ -70,7 +70,7 @@
 
         <meta-data
             android:name="io.hammerhead.karooext.MANIFEST_URL"
-            android:value="https://raw.githubusercontent.com/yrkan/nomride/main/karoo-app-manifest.json" />
+            android:value="https://github.com/larizzo/nomride/releases/latest/download/karoo-app-manifest.json" />
 
     </application>
 

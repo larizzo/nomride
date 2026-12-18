@@ -1,5 +1,7 @@
 # NomRide
 
+> **Test build (larizzo/nomride fork).** This branch is NomRide with the changes proposed upstream in [yrkan/nomride#7](https://github.com/yrkan/nomride/pull/7): tap a data field to log food or water, an Undo row in the picker, the food's name and carbs in the Quick Log field, logging only during a ride, each ride starting at zero, burn without a power meter, and reminder fixes. Download it from [Releases](https://github.com/larizzo/nomride/releases/latest). It is signed with a different key from the official NomRide, so uninstall that first (your food templates and settings are reset). Updates come from this fork's Releases, through the Karoo's Update button. Once the changes are in an official release, switch back to it.
+
 [![License](https://img.shields.io/badge/License-MIT-0d1117?style=flat-square&logo=opensourceinitiative&logoColor=white)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Karoo%202%2F3-0d1117?style=flat-square&logo=android&logoColor=white)](https://www.hammerhead.io/)
 [![Downloads](https://img.shields.io/github/downloads/yrkan/nomride/total?style=flat-square&color=0d1117&logo=github&logoColor=white)](https://github.com/yrkan/nomride/releases)
