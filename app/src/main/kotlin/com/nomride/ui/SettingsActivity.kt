@@ -47,6 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -246,13 +247,14 @@ fun SettingsScreen(
                     unit = "min",
                     color = Accent,
                     onIncrease = {
-                        eatInterval = (eatInterval + 5).coerceAtMost(45)
+                        eatInterval = stepReminderInterval(eatInterval, up = true, max = 45)
                         preferences.eatIntervalMinutes = eatInterval
                     },
                     onDecrease = {
-                        eatInterval = (eatInterval - 5).coerceAtLeast(10)
+                        eatInterval = stepReminderInterval(eatInterval, up = false, max = 45)
                         preferences.eatIntervalMinutes = eatInterval
                     },
+                    zeroIsOff = true,
                     isCompact = isCompact,
                 )
                 CardDivider()
@@ -262,13 +264,14 @@ fun SettingsScreen(
                     unit = "min",
                     color = Water,
                     onIncrease = {
-                        drinkInterval = (drinkInterval + 5).coerceAtMost(30)
+                        drinkInterval = stepReminderInterval(drinkInterval, up = true, max = 30)
                         preferences.drinkIntervalMinutes = drinkInterval
                     },
                     onDecrease = {
-                        drinkInterval = (drinkInterval - 5).coerceAtLeast(10)
+                        drinkInterval = stepReminderInterval(drinkInterval, up = false, max = 30)
                         preferences.drinkIntervalMinutes = drinkInterval
                     },
+                    zeroIsOff = true,
                     isCompact = isCompact,
                 )
                 CardDivider()
@@ -286,6 +289,8 @@ fun SettingsScreen(
                         preferences.reminderStartMinutes = reminderStart
                     },
                     isCompact = isCompact,
+                    // Nothing to delay when both reminders are off.
+                    dimmed = eatInterval == 0 && drinkInterval == 0,
                 )
             }
 
@@ -643,10 +648,14 @@ private fun CompactValueRow(
     onIncrease: () -> Unit,
     onDecrease: () -> Unit,
     isCompact: Boolean,
+    zeroIsOff: Boolean = false,
+    dimmed: Boolean = false,
 ) {
+    val off = zeroIsOff && value == 0
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .alpha(if (dimmed) 0.4f else 1f)
             .padding(horizontal = 12.dp, vertical = if (isCompact) 8.dp else 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -685,17 +694,19 @@ private fun CompactValueRow(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "$value",
+                    text = if (off) "Off" else "$value",
                     fontSize = if (isCompact) 16.sp else 18.sp,
                     fontWeight = FontWeight.Black,
-                    color = color,
+                    color = if (off) OnSurfaceVariant else color,
                 )
-                Text(
-                    text = unit,
-                    fontSize = if (isCompact) 10.sp else 11.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = color.copy(alpha = 0.6f),
-                )
+                if (!off) {
+                    Text(
+                        text = unit,
+                        fontSize = if (isCompact) 10.sp else 11.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = color.copy(alpha = 0.6f),
+                    )
+                }
             }
 
             Box(
@@ -715,6 +726,17 @@ private fun CompactValueRow(
             }
         }
     }
+}
+
+/**
+ * One step of a reminder interval: 5-minute steps from 10 to [max], and Off (0) below 10.
+ * Values outside the steps (an older setting such as 60) snap back into range.
+ */
+private fun stepReminderInterval(current: Int, up: Boolean, max: Int): Int = when {
+    up && current < 10 -> 10
+    up -> (current + 5).coerceAtMost(max)
+    current <= 10 -> 0
+    else -> (current - 5).coerceIn(10, max)
 }
 
 @Composable

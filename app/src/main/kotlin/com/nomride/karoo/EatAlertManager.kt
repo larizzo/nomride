@@ -51,7 +51,14 @@ class EatAlertManager(
 
         eatTimerJob = scope.launch {
             while (true) {
-                delay(preferences.eatIntervalMinutes * 60_000L)
+                // 0 is Off. Keep checking, so turning it back on mid-ride takes effect.
+                val intervalMinutes = preferences.eatIntervalMinutes
+                if (intervalMinutes <= 0) {
+                    delay(OFF_RECHECK_MS)
+                    continue
+                }
+                delay(intervalMinutes * 60_000L)
+                if (preferences.eatIntervalMinutes <= 0) continue
 
                 val elapsedMinutes = (System.currentTimeMillis() - recordingStartTimeMs) / 60_000
                 if (elapsedMinutes < preferences.reminderStartMinutes) continue
@@ -72,7 +79,13 @@ class EatAlertManager(
 
         drinkTimerJob = scope.launch {
             while (true) {
-                delay(preferences.drinkIntervalMinutes * 60_000L)
+                val intervalMinutes = preferences.drinkIntervalMinutes
+                if (intervalMinutes <= 0) {
+                    delay(OFF_RECHECK_MS)
+                    continue
+                }
+                delay(intervalMinutes * 60_000L)
+                if (preferences.drinkIntervalMinutes <= 0) continue
 
                 val elapsedMinutes = (System.currentTimeMillis() - recordingStartTimeMs) / 60_000
                 if (elapsedMinutes < preferences.reminderStartMinutes) continue
@@ -167,5 +180,9 @@ class EatAlertManager(
         job?.cancel()
         job = null
         recordingStartTimeMs = 0L
+    }
+
+    private companion object {
+        const val OFF_RECHECK_MS = 60_000L
     }
 }

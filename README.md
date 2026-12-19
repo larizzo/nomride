@@ -110,8 +110,8 @@ APK output: `app/build/outputs/apk/debug/nomride.apk`
 Tap the extension in Karoo's extension list to open settings:
 
 - **Food Templates** — customize quick-log food items (name, carbs per serving)
-- **Eat Reminder Interval** — how often to remind you to eat (15/20/30/45/60 min)
-- **Drink Reminder Interval** — how often to remind you to drink
+- **Eat Reminder Interval** — how often to remind you to eat (10–45 min, or Off)
+- **Drink Reminder Interval** — how often to remind you to drink (10–30 min, or Off)
 - **Sound Alerts** — enable/disable audible reminders
 - **Tap fields to log** — tap the Carb Balance, Quick Log or Hydration field to open the log screen (on by default; turn off to keep long-press-to-edit)
 - **FIT Export** — toggle carb data in FIT files (carbs_burned, carbs_eaten, carb_balance as DeveloperFields)
